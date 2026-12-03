@@ -1,12 +1,22 @@
 <p align="center"><img src="assets/cover.svg" alt="tinyTV" width="100%"></p>
 
-# tinyTV 0.3.0
+# tinyTV
 
 **One remote and media server for an ordinary TV.** [Українською ↓](#українською)
 
 Smart TVs without Chromecast or AirPlay are hard to use: one remote for the TV, another app for YouTube, a USB stick for files, and no easy way to play a torrent. tinyTV puts one small server on an always-on Mac and turns your phone, your Apple Watch and your Mac menu bar into the remote for all of it.
 
 > Screenshot placeholders: `docs/screenshots/phone-remote.png`, `docs/screenshots/kino.png`, `docs/screenshots/source-sheet.png`, `docs/screenshots/mac-panel.png`, `docs/screenshots/watch.png`
+
+## TV compatibility
+
+| TV or receiver | Available connection |
+|---|---|
+| LG, Samsung, Sony and other smart TVs with a DLNA renderer | Local-network playback via UPnP AVTransport. Volume depends on RenderingControl support. |
+| Hisense VIDAA | DLNA playback and a paired LAN remote for keys, apps and power on compatible models. |
+| Apple TV and AirPlay receivers | Select the receiver in the Apple system player. |
+| Chromecast / Google TV and Roku TV | Setup identifies these families. Native Cast and Roku remote control still need device verification. |
+| Other displays | Open the tinyTV web receiver in a compatible browser. |
 
 ## What it does
 
@@ -78,6 +88,8 @@ Personal project, used every day on one Hisense 55A56EEVS. Other VIDAA models an
 ---
 
 ## Українською
+
+Сумісність залежить від моделі й протоколу. На LG, Samsung, Sony та інших ТВ з DLNA-приймачем доступне мережеве відтворення. На Hisense VIDAA після парування доступні також кнопки пульта. Apple TV та AirPlay-приймач можна обрати в системному плеєрі Apple. Майстер розпізнає Chromecast / Google TV і Roku TV, а підтримку їхнього нативного керування ще потрібно перевірити на пристроях. На інших екранах із сумісним браузером можна відкрити вебприймач tinyTV.
 
 **Один пульт і медіасервер для звичайного ТВ.**
 
