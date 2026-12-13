@@ -4,17 +4,12 @@ Connects, asks the TV to show a PIN, waits for the PIN in $TINYTV_DIR/pin.txt,
 sends it, requests tokens and saves them to $TINYTV_DIR/state/session.json.
 Usage: python3 scripts/pair.py TV_IP     (TINYTV_DIR defaults to ~/.tinytv)
 Needs: pip install paho-mqtt; the certificate pair in $TINYTV_DIR/certs (docs/hisense-pairing.md);
-git clone https://github.com/stevene1919/hisense_vidaa $TINYTV_DIR/vendor/hisense_vidaa
-Credential math is taken from github.com/stevene1919/hisense_vidaa (MIT).
+Use a certificate you are authorized to use.
 """
 import json, os, re, ssl, sys, time, uuid, pathlib
 import paho.mqtt.client as mqtt
 
 ROOT = pathlib.Path(os.environ.get("TINYTV_DIR", pathlib.Path.home() / ".tinytv"))
-SRC = ROOT / "vendor/hisense_vidaa/custom_components/hisense_vidaa/crypto.py"
-ns = {}
-exec(SRC.read_text().split("from .protocol.certs import")[0], ns)
-
 TV = sys.argv[1] if len(sys.argv) > 1 else sys.exit("usage: pair.py TV_IP")
 MAC = ":".join(re.findall("..", f"{uuid.getnode():012x}"))
 # Measured 2026-10-20: this TV accepts only the legacy static login (other profiles rc=5).

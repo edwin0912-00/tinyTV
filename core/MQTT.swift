@@ -21,8 +21,11 @@ final class MQTT {
     }
 
     static func identity() -> SecIdentity? {
-        guard let url = Bundle.main.url(forResource: "remotenow", withExtension: "p12"),
-              let data = try? Data(contentsOf: url) else { return nil }
+        let local = FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Library/Application Support/tinyTV/remotenow.p12")
+        let url = FileManager.default.fileExists(atPath: local.path)
+            ? local : Bundle.main.url(forResource: "remotenow", withExtension: "p12")
+        guard let url, let data = try? Data(contentsOf: url) else { return nil }
         var items: CFArray?
         let st = SecPKCS12Import(data as CFData, [kSecImportExportPassphrase as String: "tinytv"] as CFDictionary, &items)
         guard st == errSecSuccess, let arr = items as? [[String: Any]], let first = arr.first,

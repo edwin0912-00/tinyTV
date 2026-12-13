@@ -10,6 +10,7 @@ STATUS (read by the core for the dock): {"state": "meta|measure|buffering|syncin
   "at": P, "eta": unix time of P, "rate", "bitrate", "ready": 0..1, "error"}
 A file STATUS.cancel stops it. Never stalls the picture: buffer not ready by P -> P moves 2 min later.
 """
+from media_tools import tool
 import base64, json, os, re, subprocess, sys, time, urllib.request
 
 RPC = "http://127.0.0.1:9091/transmission/rpc"
@@ -120,7 +121,7 @@ if plan.get("kind") == "prepare":
     with open(kp + ".tmp", "w") as fp: json.dump(k, fp)
     os.replace(kp + ".tmp", kp)
     rpc("torrent-set", ids=[t["id"]], sequential_download=True, sequential_download_from_piece=start // t["pieceSize"])
-    subprocess.run([os.path.expanduser("~/tinyTV/tools/bin/ffmpeg"), "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
+    subprocess.run([tool("ffmpeg"), "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
                     "-reconnect", "1", "-i", plan["dub"], "-map", "0:a:0", "-c", "copy", dubcopy], timeout=900)
     stop("prepared")
 ps, length, D = t["pieceSize"], f["length"], float(plan["duration"])
@@ -151,7 +152,7 @@ if kind == "sound":
     # The release's Ukrainian track, read from the header that is in now.
     tt = get(); path0 = os.path.join(tt["downloadDir"], ".incomplete", f["name"] + ".part")
     if not os.path.exists(path0): path0 = os.path.join(tt["downloadDir"], f["name"])
-    pr = subprocess.run([os.path.expanduser("~/tinyTV/tools/bin/ffprobe"), "-v", "error", "-select_streams", "a", "-show_entries",
+    pr = subprocess.run([tool("ffprobe"), "-v", "error", "-select_streams", "a", "-show_entries",
                          "stream_tags=language,title", "-of", "json", path0], capture_output=True, timeout=60)
     sts = json.loads(pr.stdout or b"{}").get("streams", [])
     ua = [i for i, x in enumerate(sts) if (x.get("tags", {}).get("language", "").lower() in ("ukr", "uk"))
@@ -182,7 +183,7 @@ plan_at(P)
 # Picture: the HDRezka dub, one sequential copy now (~25 s), aligned when the buffer at P is in.
 if kind == "picture":
     dub = os.path.join(plan["mixdir"], "plan-dub.mka")
-    subprocess.run([os.path.expanduser("~/tinyTV/tools/bin/ffmpeg"), "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
+    subprocess.run([tool("ffmpeg"), "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
                     "-reconnect", "1", "-i", plan["dub"], "-map", "0:a:0", "-c", "copy", dub], timeout=600)
 synced = None
 while True:

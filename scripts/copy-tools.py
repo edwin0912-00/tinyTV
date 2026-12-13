@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Copies ffmpeg, ffprobe and yt-dlp (with Python and every non-system library) to ~/tinyTV/tools on the core host.
 
+For local use only. Check every binary and library license before redistributing a tools folder.
 Optional. Only for a core host whose Homebrew lives on an external disk: services started by launchd
 (tinyTVCore) may get no access to it (measured: ffmpeg hung in dyld open(), `ls` there returned nothing).
 Copies on the internal disk need no permission. Run on the core host over SSH (the SSH session can read the disk):
@@ -133,7 +134,8 @@ def main():
     etc = os.path.join(OUT, "etc"); os.makedirs(etc)
     for f in ("openssl.cnf", "cert.pem"):
         shutil.copy2(os.path.realpath("/opt/homebrew/etc/openssl@3/" + f), os.path.join(etc, f))
-    node = sorted(glob.glob(HOME + "/.local/share/madeforthisjob/.tools/node-v*-darwin-arm64/bin/node"))[-1]
+    node = shutil.which("node")
+    if not node: raise SystemExit("Install Node.js and add it to PATH first")
     os.symlink(node, os.path.join(BIN, "node"))
     with open(os.path.join(BIN, "yt-dlp"), "w") as f:
         f.write(f"""#!/bin/sh

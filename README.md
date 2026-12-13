@@ -6,6 +6,21 @@ A Mac serves the video. Your phone selects it, the TV plays it, and you can paus
 
 [Install](#install) · [Check your TV](#tv-compatibility) · [Architecture](ARCHITECTURE.md) · [Українською](#українською)
 
+<p align="center">
+  <img src="docs/screenshots/remote.png" width="38%" alt="Phone remote with a gesture pad, volume and TV controls">
+  <img src="docs/screenshots/playback.png" width="38%" alt="Playing a home movie with the Ukrainian audio track selected">
+</p>
+
+*The same remote before and during playback. Captured from the phone interface with simulated TV state and a sample title.*
+
+[Little helpers](https://github.com/edwin0912-00/little-helpers) · [Home use and credits](#home-use)
+
+## Home use
+
+**Free client for home use only. Intended for non-commercial viewing.** Bring your own media. Only play and share material you have permission to use. P2P playback can upload pieces to other peers and expose your network address to them. Keep the remote on a trusted network.
+
+The [MIT license](LICENSE) covers the client code and permits commercial reuse of that code. It gives you no rights to films, music, posters or catalog data. Each provider has its own terms. See [components and credits](CREDITS.md).
+
 ## Keep the picture, change the dub
 
 If one release has the better picture and another has the audio you want, open **Source** and choose them separately. The Mac [aligns the tracks](core/audiosync.py) and [plans the switch](core/switchplan.py) ahead of playback.
@@ -28,7 +43,7 @@ Before matching audio, the releases have to agree on the episode. Try `node test
 |---|---|
 | **TV keys** | Hisense VIDAA over its local MQTT broker (port 36669): keys, volume, power, apps, Wake-on-LAN. The core finds the TV again by MAC after a router restart |
 | **Cast to any TV** | DLNA/UPnP to any TV that is a media renderer; the core serves files with HTTP Range |
-| **Torrents** | A magnet plays at once: download in order from the TV's position, "N% ahead" buffer, GPU re-encode (VideoToolbox) when the stream is heavier than the TV's Wi-Fi. Watched torrents are cleaned up unless you keep them |
+| **P2P** | Playback buffers from the current position. VideoToolbox can reduce the video bitrate. Temporary streams may be deleted after viewing unless marked to keep |
 | **Picture + voice from two sources** | The "Source" sheet: video from one release, the dub from another; the sound is aligned to the picture (`audiosync.py`) and the switch is planned ahead of the buffer, not cut mid-scene |
 | **Right episode, right language** | Release names are matched to the episode and the audio language (`tests/match.test.mjs`) |
 | **YouTube, files, screen** | yt-dlp; the media library on the core's disks; Mac or core screen on the TV with three latency modes |
@@ -36,14 +51,14 @@ Before matching audio, the releases have to agree on the episode. Try `node test
 | **Кіно / Discover** | History, bookmarks with resume, lists from IMDb datasets + Wikidata, posters from Wikipedia |
 | **Remotes** | `http://tinytv.local` for everyone on the home Wi-Fi, the phone web app, lock screen and Apple Watch (Now Playing), the Mac menu bar panel, Siri Shortcuts; Tailscale for outside home |
 
-Catalog sources and torrent search are **not** part of the core. They are optional providers in [`providers/`](providers/README.md), off by default: `hdrezka`, `trackers`, `tinysearch` (search service + Transmission + MCP connector for coding agents).
+Catalog sources and P2P search are **not** part of the core. They are optional providers in [`providers/`](providers/README.md), off by default: `hdrezka`, `trackers`, `tinysearch` (search service + Transmission + MCP connector for coding agents).
 
 ## How it fits together
 
 ```
  phone / watch / Mac / Siri ──HTTP──►  core on an always-on Mac  ──MQTT TLS :36669──►  Hisense VIDAA
    tinytv.local (:80)                    API :8891, media :8892     ──DLNA──────────────►  any DLNA TV
-   Tailscale https :8443 (optional)      engine :8890 (webtorrent)
+   Tailscale https :8443 (optional)      engine :8890 (P2P)
                                          tinySearch :8896 + Transmission (optional)
 ```
 
@@ -69,6 +84,8 @@ Something does not work? Ask your coding agent: it reads [AGENTS.md](AGENTS.md) 
 
 Linux: the engine (`node engine/server.mjs`), DLNA casting and the web pages run; the Swift core and the menu bar app are macOS only for now.
 
+Cross-source audio alignment requires NumPy in the Python environment used by the core. Some planned source switches and download management also need a local Transmission RPC service. Standard file casting works independently of these features.
+
 ## Develop
 
 ```bash
@@ -93,26 +110,28 @@ Personal project, used every day on one Hisense 55A56EEVS. Other VIDAA models an
 
 ## Українською
 
+**Безкоштовний клієнт для домашнього некомерційного перегляду.** Використовуйте лише матеріали, на перегляд і поширення яких маєте дозвіл. Під час P2P-відтворення ваш пристрій може передавати частини файлу іншим учасникам. MIT регулює використання коду. Права на контент і правила сервісів діють окремо.
+
 У меню **Джерело** можна взяти відео з одного релізу, а озвучку з іншого. Mac синхронізує доріжки й готує перемикання заздалегідь.
 
 Сумісність залежить від моделі й протоколу. На LG, Samsung, Sony та інших ТВ з DLNA-приймачем доступне мережеве відтворення. На Hisense VIDAA після парування доступні також кнопки пульта. Apple TV та AirPlay-приймач можна обрати в системному плеєрі Apple. Майстер розпізнає Chromecast / Google TV і Roku TV, а підтримку їхнього нативного керування ще потрібно перевірити на пристроях. На інших екранах із сумісним браузером можна відкрити вебприймач tinyTV.
 
 **Один пульт і медіасервер для звичайного ТВ.**
 
-ТВ без Chromecast і AirPlay незручний: окремий пульт, окремий YouTube, флешка для файлів, і торент не відкрити. tinyTV ставить один маленький сервер на Мак, що завжди увімкнений. Телефон, Apple Watch і панель у рядку меню Мака стають пультом до всього.
+tinyTV ставить один маленький сервер на Мак, що завжди увімкнений. Телефон, Apple Watch і панель у рядку меню Мака стають пультом до всього.
 
 **Що вміє**
 
 1. Кнопки Hisense VIDAA через локальний MQTT (порт 36669). Після перезапуску роутера ядро знаходить ТВ за MAC.
 2. Трансляція DLNA на будь-який ТВ, що є медіарендерером.
-3. Торенти: magnet грає одразу, буфер від секунди ТВ («N% Ahead»), перекодування на GPU для важких файлів.
+3. P2P: послідовне завантаження, буфер від секунди ТВ («N% Ahead»), перекодування на GPU для важких файлів.
 4. Картинка з одного джерела, озвучка з іншого: звук вирівнюється за картинкою, перехід плануємо наперед.
 5. Правильна серія й мова: назви роздач звіряються з серією і мовою звуку (є тести).
 6. YouTube, файли з дисків ядра, екран Мака на ТВ, «Дивитись тут» у вікні на Маку чи на телефоні.
 7. «Кіно»: історія, закладки з продовженням, «Відкрити» зі списками IMDb і Wikidata.
 8. Пульти: `http://tinytv.local` для всіх у домашньому Wi-Fi, телефон, Apple Watch, панель Мака, Siri; Tailscale ззовні.
 
-Джерела каталогів і пошук торентів не входять у ядро. Це окремі плагіни в `providers/`, вимкнені за замовчуванням.
+Джерела каталогів і P2P-пошук не входять у ядро. Це окремі плагіни в `providers/`, вимкнені за замовчуванням.
 
 **Встановлення**
 
