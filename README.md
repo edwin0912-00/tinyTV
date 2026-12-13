@@ -1,17 +1,45 @@
 # tinyTV
 
-A Mac serves the video. Your phone selects it, the TV plays it, and you can pause from an Apple Watch. The Mac stays on throughout playback.
+Swipe on your phone to move through the TV’s menus. Tap to select, slide to change the volume, or pick an episode and send it straight to the screen. A Mac on your home network handles playback.
 
-[Install](#install) · [Check your TV](#tv-compatibility) · [Architecture](ARCHITECTURE.md) · [Українською](#українською)
+[Gallery](#phone-gallery) · [Install](#install) · [Check your TV](#tv-compatibility) · [Architecture](ARCHITECTURE.md) · [Українською](#українською)
 
 <p align="center">
-  <img src="docs/screenshots/remote.png" width="38%" alt="Phone remote with a gesture pad, volume and TV controls">
-  <img src="docs/screenshots/playback.png" width="38%" alt="Playing a home movie with the Ukrainian audio track selected">
+  <img src="docs/screenshots/demo.gif" width="30%" alt="Animated walkthrough of the real phone remote and Kino interface: trackpad swipe, inputs sheet, catalog, film sources, episode picker, and audio sync nudge">
+  <img src="docs/screenshots/remote.png" width="30%" alt="Phone remote with gesture trackpad, quick keys, volume slider and dock sheets">
+  <img src="docs/screenshots/playback.png" width="30%" alt="Active TV playback on the phone remote with P2P buffer status and Ukrainian audio track selected">
 </p>
 
-*The same remote before and during playback. Captured from the phone interface with simulated TV state and a sample title.*
+*Animated walkthrough and remote states captured directly from `remote/web/phone.html` and `remote/web/kino.html` with simulated TV/P2P state, fictional sample titles, and original synthetic posters (no live hardware or copyrighted artwork).*
 
 [Little helpers](https://github.com/edwin0912-00/little-helpers) · [Home use and credits](#home-use)
+
+## Phone gallery
+
+**Pick up where you left off.** Open the catalog while the current video keeps playing. Choose a season, tap the partially watched episode and resume from its saved position. If the TV cannot play the selected format directly, check the other sources before switching.
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/catalog.png" alt="Kino catalog grid showing synthetic sample titles, UA and 4K flags, and the mini-player strip"><br>
+      <sub><b>Browse while watching</b><br>Filter by language or resolution. The mini-player stays within reach.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/film-detail.png" alt="Film detail sheet showing 4K HDR and 1080p P2P sources with TV direct-play badges and peer counts"><br>
+      <sub><b>Film detail &amp; P2P sources</b><br>Check direct playback, size and available peers before choosing a source.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/episodes.png" alt="Series detail page with season switcher, watched episode checkmarks, and in-progress episode bar"><br>
+      <sub><b>Series &amp; episode picker</b><br>The fourth episode is paused at 14:20. A check mark identifies finished episodes.</sub>
+    </td>
+  </tr>
+</table>
+
+## Use the Mac as a remote
+
+<p align="center"><img src="docs/screenshots/mac.png" width="430" alt="The native Mac remote showing a trackpad, volume slider and transport keys"></p>
+
+Paste a video link and choose **ТВ** to play on the television or **Тут** to watch on this Mac. Click the trackpad area to steer the TV menu with the pointer. The Mac panel is a native SwiftUI capture with a simulated connection and no paired device.
 
 ## Home use
 
@@ -22,6 +50,12 @@ The [MIT license](LICENSE) covers the client code and permits commercial reuse o
 ## Keep the picture, change the dub
 
 If one release has the better picture and another has the audio you want, open **Source** and choose them separately. The Mac [aligns the tracks](core/audiosync.py) and [plans the switch](core/switchplan.py) ahead of playback.
+
+<p align="center">
+  <img src="docs/screenshots/sources.png" width="32%" alt="Expanded Now Playing player showing 2160p picture source paired with an aligned Ukrainian audio dub and plus or minus 0.1 second sync nudge controls">
+</p>
+
+*Expanded Now Playing sheet in `remote/web/kino.html` (synthetic fixture): 4K video paired with an aligned Ukrainian dub (`±0.1 s` fine nudge) and live `68% Ahead` P2P buffer.*
 
 Before matching audio, the releases have to agree on the episode. Try `node tests/match.test.mjs` without a TV. The [test cases](tests/match.test.mjs) accept `S02E18` for episode 18 and reject `S02E06` even when the show and season match.
 
