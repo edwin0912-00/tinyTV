@@ -24,7 +24,7 @@ A=build/$NAME.app
 mkdir -p $A/Contents/MacOS $A/Contents/Resources
 MAIN=(core/Core.swift); [ $NAME = tinyTV ] && MAIN=(remote/mac/TinyTVApp.swift remote/mac/Watch.swift)
 swiftc -O -parse-as-library -target arm64-apple-macos14 $FLAGS -import-objc-header core/VirtualDisplay.h $MAIN $SHARED build/VirtualDisplay.o -o $A/Contents/MacOS/$NAME
-cp remote/web/phone.html remote/web/kino.html remote/web/screen.html remote/web/np.js remote/web/icon-180.png remote/web/icon-512.png remote/mac/AppIcon.icns core/discover.py core/audiosync.py core/switchplan.py core/keeper.py $A/Contents/Resources/
+cp remote/web/phone.html remote/web/kino.html remote/web/screen.html remote/web/np.js remote/web/icon-180.png remote/web/icon-512.png remote/mac/AppIcon.icns core/discover.py core/media_tools.py core/audiosync.py core/switchplan.py core/keeper.py $A/Contents/Resources/
 # The TV's client certificate is yours to supply (docs/hisense-pairing.md); it is never committed.
 [ -f certs/remotenow.p12 ] && cp certs/remotenow.p12 $A/Contents/Resources/
 cat > $A/Contents/Info.plist <<P

@@ -11,18 +11,17 @@ you trust, and keep it out of git.
    ```
 
    "TLS needs a client certificate" means you need the steps below.
-2. Get the certificate pair. Community sources: `d3nd3/Hisense-mqtt-keyfiles` on GitHub; or extract it from the
-   RemoteNOW app you own. Read the source before you use it.
+2. Use a client certificate and key you are authorized to use on your TV. Keep them private.
 3. Put the files in `$TINYTV_DIR/certs/` (default `~/.tinytv/certs/`): `rcm_certchain_pem.cer`, `rcm_pem_privkey.pkcs8`.
-4. Clone the crypto helper (MIT): `git clone https://github.com/stevene1919/hisense_vidaa ~/.tinytv/vendor/hisense_vidaa`.
-5. Pair: `pip install paho-mqtt`, then `python3 scripts/pair.py <TV-IP>`. Write the PIN from the TV into `~/.tinytv/pin.txt`.
-6. Make a `.p12` for the core (password `tinytv`):
+4. Pair: `pip install paho-mqtt`, then `python3 scripts/pair.py <TV-IP>`. Write the PIN from the TV into `~/.tinytv/pin.txt`.
+5. Make a `.p12` for the core (password `tinytv`):
 
    ```bash
+   mkdir -p "$HOME/Library/Application Support/tinyTV"
    openssl pkcs12 -export -in ~/.tinytv/certs/rcm_certchain_pem.cer -inkey ~/.tinytv/certs/rcm_pem_privkey.pkcs8 -out ~/Library/Application\ Support/tinyTV/remotenow.p12 -passout pass:tinytv
    ```
 
-7. Use the same `client_id` in `config.json` as in pairing (default `tinytv_core`).
+6. Use the same `client_id` in `config.json` as in pairing (default `tinytv_core`).
 
 Measured on a 55A56EEVS (transport_protocol 1140): only the legacy login `hisenseservice` with this certificate
 works; after pairing no token is needed. Other firmware may differ.

@@ -10,11 +10,12 @@
 Model: the dub at second s plays with the video at second t, s = ratio * t + c (c per segment: cuts differ).
 ratio 1.04271 = a 25 fps (PAL) dub against 23.976 fps video. Sources are files or http(s) URLs.
 """
+from media_tools import tool
 import json, subprocess, sys, os, time
 import numpy as np
 
 FS = 8000
-FF = os.path.expanduser("~/tinyTV/tools/bin/ffmpeg")
+FF = tool("ffmpeg")
 # 1, PAL speed-up (25 / 23.976) and back, 24 / 23.976 and back, 25 / 24 and back.
 RATIOS = [1.0, 25 / (24000 / 1001), (24000 / 1001) / 25, 24 / (24000 / 1001), (24000 / 1001) / 24, 25 / 24, 24 / 25]
 

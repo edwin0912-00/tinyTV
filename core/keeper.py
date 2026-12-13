@@ -9,9 +9,10 @@ MIXDIR/progress.json        {path: 0..1}  how much of each downloading file is i
 Kept + a voice from another source ("mix"): once the release is complete, the voice is aligned over the whole film and
 muxed in as the first audio track (video copied), "<name> [UA <voice>].mkv" replaces the release (owner 2026-10-24).
 """
+from media_tools import tool
 import glob, json, os, re, subprocess, sys, time, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
-FF = os.path.expanduser("~/tinyTV/tools/bin/ffmpeg")
+FF = tool("ffmpeg")
 
 D = sys.argv[1]
 REG, KEEP = os.path.join(D, "watch-torrents.json"), os.path.join(D, "keep.json")
