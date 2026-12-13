@@ -27,7 +27,7 @@
   <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" fill="#f4f1ea">
     <text x="500" y="270" font-size="112" font-weight="700" letter-spacing="-3">tinyTV</text>
     <text x="504" y="330" font-size="34" opacity="0.85">One remote and media server for an ordinary TV.</text>
-    <text x="504" y="378" font-size="26" opacity="0.6">Hisense VIDAA keys · DLNA to any TV · torrents with buffer · YouTube · files</text>
+    <text x="504" y="378" font-size="26" opacity="0.6">Hisense VIDAA keys · DLNA playback · P2P buffering · YouTube · files</text>
     <text x="504" y="418" font-size="26" opacity="0.6">Phone · Apple Watch · Mac menu bar</text>
     <text x="504" y="540" font-size="24" opacity="0.75">Edwin Novak · Built with Claude Code</text>
   </g>

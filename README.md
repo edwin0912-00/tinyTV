@@ -1,5 +1,3 @@
-<p align="center"><img src="assets/cover.svg" alt="tinyTV" width="100%"></p>
-
 # tinyTV
 
 A Mac serves the video. Your phone selects it, the TV plays it, and you can pause from an Apple Watch. The Mac stays on throughout playback.
