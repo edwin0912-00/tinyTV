@@ -2,11 +2,15 @@
 
 # tinyTV
 
-**One remote and media server for an ordinary TV.** [Українською ↓](#українською)
+A Mac serves the video. Your phone selects it, the TV plays it, and you can pause from an Apple Watch. The Mac stays on throughout playback.
 
-Smart TVs without Chromecast or AirPlay are hard to use: one remote for the TV, another app for YouTube, a USB stick for files, and no easy way to play a torrent. tinyTV puts one small server on an always-on Mac and turns your phone, your Apple Watch and your Mac menu bar into the remote for all of it.
+[Install](#install) · [Check your TV](#tv-compatibility) · [Architecture](ARCHITECTURE.md) · [Українською](#українською)
 
-> Screenshot placeholders: `docs/screenshots/phone-remote.png`, `docs/screenshots/kino.png`, `docs/screenshots/source-sheet.png`, `docs/screenshots/mac-panel.png`, `docs/screenshots/watch.png`
+## Keep the picture, change the dub
+
+If one release has the better picture and another has the audio you want, open **Source** and choose them separately. The Mac [aligns the tracks](core/audiosync.py) and [plans the switch](core/switchplan.py) ahead of playback.
+
+Before matching audio, the releases have to agree on the episode. Try `node tests/match.test.mjs` without a TV. The [test cases](tests/match.test.mjs) accept `S02E18` for episode 18 and reject `S02E06` even when the show and season match.
 
 ## TV compatibility
 
@@ -88,6 +92,8 @@ Personal project, used every day on one Hisense 55A56EEVS. Other VIDAA models an
 ---
 
 ## Українською
+
+У меню **Джерело** можна взяти відео з одного релізу, а озвучку з іншого. Mac синхронізує доріжки й готує перемикання заздалегідь.
 
 Сумісність залежить від моделі й протоколу. На LG, Samsung, Sony та інших ТВ з DLNA-приймачем доступне мережеве відтворення. На Hisense VIDAA після парування доступні також кнопки пульта. Apple TV та AirPlay-приймач можна обрати в системному плеєрі Apple. Майстер розпізнає Chromecast / Google TV і Roku TV, а підтримку їхнього нативного керування ще потрібно перевірити на пристроях. На інших екранах із сумісним браузером можна відкрити вебприймач tinyTV.
 
