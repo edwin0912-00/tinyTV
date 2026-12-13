@@ -174,4 +174,4 @@ tinyTV ставить один маленький сервер на Мак, що
 
 ---
 
-MIT © Edwin Novak · Built with [Claude Code](https://claude.com/claude-code)
+[MIT](LICENSE) © [Edwin Novak](https://github.com/edwin0912-00) · Built with [Claude Code](https://claude.com/claude-code)
